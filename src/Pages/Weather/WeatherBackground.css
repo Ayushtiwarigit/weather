@@ -1,0 +1,147 @@
+.weather-background {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #51a8df, #bde0fe);
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* === Sun === */
+.sun {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffe066, #f9c74f);
+  border-radius: 50%;
+  box-shadow: 0 0 80px 25px rgba(255, 223, 0, 0.4);
+  animation: sunPulse 6s ease-in-out infinite;
+  z-index: 1;
+}
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* === Rain Drops === */
+.rain {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rain .drop {
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.5); /* Brighter white */
+  opacity: 0.7;
+  animation: dropFall 0.8s linear infinite;
+  border-radius: 20px;
+  filter: blur(0.5px); /* subtle glow */
+}
+@keyframes dropFall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* === Snowflakes === */
+.snow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.snow .flake {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: flakeFall linear infinite;
+}
+@keyframes flakeFall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
+}
+
+.glass-card {
+  width: 100%;
+  max-width: 420px;
+  background: #36abd9;
+  background: #1cb0eb;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 176, 235, 1) 0%,
+    rgba(90, 168, 204, 1) 50%,
+    rgba(34, 194, 212, 1) 100%
+  );
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  color: #f1f1f1;
+  z-index: 10;
+}
+
+/* ===== INPUTS ===== */
+.glass-card .form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f1f1f1;
+  font-weight: 500;
+}
+
+.glass-card .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-card .form-control:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #00bfff;
+  color: #fff;
+  box-shadow: 0 0 0 0.15rem rgba(0, 191, 255, 0.25);
+}
+
+/* ===== BUTTON ===== */
+.glass-card .btn-primary {
+  background-color: #00bfff;
+  border: none;
+  font-weight: 600;
+}
+
+.glass-card .btn-primary:hover {
+  background-color: #009edc;
+}
+
+/* ===== TOGGLE LINK ===== */
+.glass-card .auth-toggle {
+  color: #00bfff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.glass-card .auth-toggle:hover {
+  color: #009edc;
+}
